@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News Signal</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <p class="kicker">MORISS / NEWS SIGNAL</p>
+      <h1>Is the story<br><em>grounded?</em></h1>
+      <p class="intro">A four-model text classifier trained on the project's Fake and True news datasets.</p>
+    </header>
+
+    <section class="workspace">
+      <form id="editor" class="editor">
+        <label for="title">Headline</label>
+        <input id="title" name="title" placeholder="Paste the headline" autocomplete="off">
+        <label for="text">Article body <span>(optional)</span></label>
+        <textarea id="text" name="text" placeholder="Paste the article text for a stronger signal"></textarea>
+        <button type="submit">Run classification <span aria-hidden="true">→</span></button>
+        <p id="error" class="error" hidden></p>
+      </form>
+
+      <section id="results" class="results" aria-live="polite">
+        <div class="empty-state"><span>01</span><p>Your classification will appear here.</p></div>
+      </section>
+    </section>
+    <footer>TF-IDF bigrams · Logistic Regression · Decision Tree · Naive Bayes · Linear SVM</footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
