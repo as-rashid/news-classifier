@@ -43,7 +43,7 @@ def load_news_file(path, label):
     return frame[["content", "label"]]
 
 
-def train_and_save():
+def fit_models(max_features=100_000):
     fake = load_news_file(DATA_DIR / "Fake.csv", 0)
     true = load_news_file(DATA_DIR / "True.csv", 1)
     data = pd.concat([fake, true], ignore_index=True)
@@ -61,7 +61,7 @@ def train_and_save():
         ngram_range=(1, 2),
         min_df=2,
         max_df=0.98,
-        max_features=100_000,
+        max_features=max_features,
         sublinear_tf=True,
         strip_accents="unicode",
         dtype=np.float32,
@@ -81,17 +81,18 @@ def train_and_save():
         scores[name] = float(f1_score(test_labels, model.predict(test_features)))
 
     best_model_name = max(scores, key=scores.get)
+    return {
+        "vectorizer": vectorizer,
+        "models": models,
+        "scores": scores,
+        "best_model_name": best_model_name,
+    }
+
+
+def train_and_save():
+    bundle = fit_models()
     ARTIFACT_PATH.parent.mkdir(exist_ok=True)
-    joblib.dump(
-        {
-            "vectorizer": vectorizer,
-            "models": models,
-            "scores": scores,
-            "best_model_name": best_model_name,
-        },
-        ARTIFACT_PATH,
-        compress=3,
-    )
+    joblib.dump(bundle, ARTIFACT_PATH, compress=3)
     return ARTIFACT_PATH
 
 
